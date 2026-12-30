@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#118777" />
+  <meta name="description" content="Calculadora gratuita y 100% local para TikTok Shop México 2026: calcula tu liquidación real tras comisiones, SFP, tarifa de $6, ISR e IVA según régimen fiscal y encuentra el precio sugerido." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TikTok Shop MX" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Calculadora TikTok Shop MX 2026</title>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="8" y1="11" x2="10" y2="11"></line>
+              <line x1="14" y1="11" x2="16" y2="11"></line>
+              <line x1="8" y1="15" x2="10" y2="15"></line>
+              <line x1="14" y1="15" x2="16" y2="15"></line>
+              <line x1="8" y1="18.5" x2="16" y2="18.5"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">TikTok Shop MX</h1>
+            <p class="brand-sub">Liquidación y precio sugerido · 2026</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-theme" type="button" class="icon-pill-btn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+            <svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button id="header-saved-btn" type="button" class="icon-pill-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="header-saved-count" class="count-badge tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+      <!-- ==================== TAB 1: CALCULADORA ==================== -->
+      <section id="view-calculator" class="view-stack">
+
+        <!-- 1. RÉGIMEN FISCAL (ARRIBA) -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">1. Régimen Fiscal (SAT 2026)</span>
+              <p class="section-desc">Define cuánto te retiene TikTok de ISR e IVA</p>
+            </div>
+            <button id="open-rates-shortcut" type="button" class="link-btn">Ver reglas</button>
+          </div>
+
+          <div class="regime-grid" role="radiogroup" aria-label="Selección de régimen fiscal">
+            <button type="button" data-regime="asalariados" class="regime-card active">
+              <div class="regime-top">
+                <span class="regime-name">Asalariados / Sin RFC</span>
+                <span class="regime-dot"></span>
+              </div>
+              <div class="regime-rates tabular-nums">
+                <span class="text-error">ISR 20%</span>
+                <span class="text-muted">·</span>
+                <span class="text-error">IVA 16%</span>
+              </div>
+            </button>
+
+            <button type="button" data-regime="plataformas" class="regime-card">
+              <div class="regime-top">
+                <span class="regime-name">Plataformas Digitales</span>
+                <span class="regime-dot"></span>
+              </div>
+              <div class="regime-rates tabular-nums">
+                <span class="text-success">ISR 2.5%</span>
+                <span class="text-muted">·</span>
+                <span class="text-success">IVA 8%</span>
+              </div>
+            </button>
+
+            <button type="button" data-regime="moral" class="regime-card">
+              <div class="regime-top">
+                <span class="regime-name">Persona Moral (RFC)</span>
+                <span class="regime-dot"></span>
+              </div>
+              <div class="regime-rates tabular-nums">
+                <span class="text-success">ISR 2.5%</span>
+                <span class="text-muted">·</span>
+                <span class="text-success">IVA 8%</span>
+              </div>
+            </button>
+
+            <button type="button" data-regime="custom" class="regime-card">
+              <div class="regime-top">
+                <span class="regime-name">Personalizado</span>
+                <span class="regime-dot"></span>
+              </div>
+              <div class="regime-rates tabular-nums">
+                <span id="custom-badge-text" class="text-muted">Ajustar % manual</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Custom tax inputs -->
+          <div id="custom-tax-box" class="hidden grid-2 divider-top">
+            <label class="field">
+              <span class="field-label">Retención ISR (%)</span>
+              <input id="input-custom-isr" type="number" inputmode="decimal" step="0.1" min="0" max="50" value="2.5" class="app-input tabular-nums" />
+            </label>
+            <label class="field">
+              <span class="field-label">Retención IVA (%)</span>
+              <input id="input-custom-iva" type="number" inputmode="decimal" step="0.1" min="0" max="16" value="8" class="app-input tabular-nums" />
+            </label>
+          </div>
+
+          <!-- Tax Tip Banner -->
+          <div id="regime-tip-box" class="tip-banner tip-warning">
+            <div id="regime-tip-text"></div>
+            <button id="btn-simulate-rfc" type="button" class="mini-btn">Probar RFC</button>
+          </div>
+        </div>
+
+        <!-- 2. PRODUCTO Y MODO DE CÁLCULO -->
+        <div class="card">
+          <div class="section-head">
+            <span class="section-kicker">2. Producto y Precio</span>
+          </div>
+
+          <!-- Mode Switcher: Tengo precio vs Precio sugerido -->
+          <div class="segmented" role="tablist" aria-label="Modo de cálculo">
+            <button type="button" data-mode="forward" class="seg-btn active">Tengo el precio</button>
+            <button type="button" data-mode="reverse" class="seg-btn">Precio sugerido</button>
+          </div>
+
+          <!-- Nombre -->
+          <label class="field">
+            <span class="field-label">Nombre del producto (para guardar)</span>
+            <input id="input-name" type="text" placeholder="Ej. Audífonos, Lámpara LED, Funda..." class="app-input" />
+          </label>
+
+          <!-- ===== MODO A: TENGO EL PRECIO ===== -->
+          <div id="mode-forward-fields" class="view-stack">
+            <div class="price-qty-grid">
+              <label class="field">
+                <span class="field-label">Precio de venta (MXN)</span>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input id="input-price" type="number" inputmode="decimal" step="0.01" min="0" value="190" placeholder="0.00" class="app-input has-prefix input-lg tabular-nums" />
+                </div>
+              </label>
+
+              <div class="field">
+                <span class="field-label">Piezas</span>
+                <div class="stepper">
+                  <button id="qty-minus" type="button" class="stepper-btn" aria-label="Menos piezas">−</button>
+                  <span id="qty-display" class="stepper-val tabular-nums">1</span>
+                  <button id="qty-plus" type="button" class="stepper-btn" aria-label="Más piezas">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chip-row">
+              <button type="button" data-preset="190" class="chip preset-btn">$190 (Ejemplo)</button>
+              <button type="button" data-preset="299" class="chip preset-btn">$299</button>
+              <button type="button" data-preset="499" class="chip preset-btn">$499</button>
+              <button type="button" data-preset="799" class="chip preset-btn">$799</button>
+            </div>
+
+            <label class="field">
+              <div class="field-label-row">
+                <span class="field-label">Costo de tu producto por pieza (opcional)</span>
+                <span class="field-hint">Ver ganancia real</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="input-cost" type="number" inputmode="decimal" step="0.01" min="0" value="" placeholder="0.00 (opcional)" class="app-input has-prefix tabular-nums" />
+              </div>
+            </label>
+          </div>
+
+          <!-- ===== MODO B: PRECIO SUGERIDO ===== -->
+          <div id="mode-reverse-fields" class="hidden view-stack">
+            <div class="grid-2">
+              <label class="field">
+                <span class="field-label">Costo de tu producto ($)</span>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input id="input-rev-cost" type="number" inputmode="decimal" step="0.01" min="0" value="60" placeholder="0.00" class="app-input has-prefix tabular-nums" />
+                </div>
+              </label>
+
+              <div class="field">
+                <span class="field-label">Piezas en pedido</span>
+                <div class="stepper">
+                  <button id="rev-qty-minus" type="button" class="stepper-btn" aria-label="Menos piezas">−</button>
+                  <span id="rev-qty-display" class="stepper-val tabular-nums">1</span>
+                  <button id="rev-qty-plus" type="button" class="stepper-btn" aria-label="Más piezas">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">¿Cómo quieres fijar tu meta?</span>
+              <div class="chip-row">
+                <button type="button" data-goal="profit" class="chip goal-chip active">Ganancia en $</button>
+                <button type="button" data-goal="margin" class="chip goal-chip">Margen en %</button>
+                <button type="button" data-goal="payout" class="chip goal-chip">Liquidación libre $</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span id="rev-target-label" class="field-label">Ganancia neta que quieres ganar ($ MXN)</span>
+              <div class="input-wrap">
+                <span id="rev-target-prefix" class="input-prefix">$</span>
+                <input id="input-rev-target" type="number" inputmode="decimal" step="0.5" min="0" value="50" placeholder="50" class="app-input has-prefix input-lg tabular-nums" />
+                <span id="rev-target-suffix" class="input-suffix hidden">%</span>
+              </div>
+            </label>
+
+            <!-- Resultado de Precio Sugerido -->
+            <div id="suggest-result-box" class="suggest-result">
+              <div class="suggest-top">
+                <div>
+                  <span class="section-kicker" style="color: var(--primary);">Precio sugerido por pieza</span>
+                  <div id="suggest-exact-price" class="suggest-price tabular-nums">MX$211.04</div>
+                </div>
+                <span id="suggest-sfp-note" class="pill-badge pill-muted hidden">Tope SFP $40</span>
+              </div>
+
+              <div id="suggest-error-msg" class="hidden text-error" style="font-size:12px; font-weight:700;"></div>
+
+              <div id="suggest-actions-row" class="suggest-actions">
+                <button id="btn-apply-exact" type="button" class="mini-btn">Usar exacto</button>
+                <button id="btn-apply-round5" type="button" class="mini-btn">Redondear a $215</button>
+                <button id="btn-apply-round9" type="button" class="mini-btn">Precio $219</button>
+              </div>
+
+              <div id="suggest-rfc-compare" class="suggest-note"></div>
+            </div>
+          </div>
+
+          <!-- Acordeón Comisiones, Envío y Extras -->
+          <div class="divider-top">
+            <button id="toggle-advanced" type="button" class="accordion-trigger">
+              <div>
+                <span class="accordion-title">Comisiones, envío y extras</span>
+                <span id="advanced-summary" class="accordion-sub">Comisión 6% · SFP 8% · $6/art.</span>
+              </div>
+              <svg id="advanced-chevron" class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div id="advanced-panel" class="hidden advanced-body">
+              <div class="switch-row">
+                <div>
+                  <div class="switch-title">Programa de Tarifa de Envío (SFP)</div>
+                  <div class="switch-sub">8% del precio · Tope $40 MXN por artículo</div>
+                </div>
+                <button id="toggle-sfp" type="button" role="switch" aria-checked="true" class="toggle-track" data-checked="true">
+                  <span class="toggle-thumb"></span>
+                </button>
+              </div>
+
+              <div class="switch-row">
+                <div>
+                  <div class="switch-title">Tarifa por artículo vendido</div>
+                  <div class="switch-sub">$6.00 MXN fijos por pieza (desde jul 2026)</div>
+                </div>
+                <button id="toggle-per-item" type="button" role="switch" aria-checked="true" class="toggle-track" data-checked="true">
+                  <span class="toggle-thumb"></span>
+                </button>
+              </div>
+
+              <div class="switch-row">
+                <div>
+                  <div class="switch-title">Nuevo vendedor (0% comisión 60 días)</div>
+                  <div class="switch-sub">Exime el 6% de plataforma (mantiene $6 fijo)</div>
+                </div>
+                <button id="toggle-new-seller" type="button" role="switch" aria-checked="false" class="toggle-track" data-checked="false">
+                  <span class="toggle-thumb"></span>
+                </button>
+              </div>
+
+              <div class="grid-2 divider-top">
+                <label class="field">
+                  <span class="field-label">Comisión TikTok (%)</span>
+                  <input id="input-commission-rate" type="number" inputmode="decimal" step="0.1" min="0" max="50" value="6" class="app-input tabular-nums" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Comisión afiliado (%)</span>
+                  <input id="input-affiliate" type="number" inputmode="decimal" step="0.5" min="0" max="50" value="0" class="app-input tabular-nums" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Tu descuento ($)</span>
+                  <input id="input-discount" type="number" inputmode="decimal" step="1" min="0" value="0" class="app-input tabular-nums" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Envío pagado por cliente ($)</span>
+                  <input id="input-buyer-shipping" type="number" inputmode="decimal" step="1" min="0" value="0" class="app-input tabular-nums" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label">Tu gasto extra de envío / empaque ($ MXN)</span>
+                <input id="input-own-shipping" type="number" inputmode="decimal" step="1" min="0" value="0" placeholder="0 (caja, bolsa o envío propio)" class="app-input tabular-nums" />
+              </label>
+
+              <div class="divider-top view-stack" style="gap: 10px;">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Producto exento de IVA (tasa 0%)</div>
+                    <div class="switch-sub">Libros, alimentos sin procesar, medicinas</div>
+                  </div>
+                  <button id="toggle-iva-exempt" type="button" role="switch" aria-checked="false" class="toggle-track" data-checked="false">
+                    <span class="toggle-thumb"></span>
+                  </button>
+                </div>
+
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Domicilio fiscal en Guanajuato</div>
+                    <div class="switch-sub">Impuesto Cedular estatal +2.5% (abr 2026)</div>
+                  </div>
+                  <button id="toggle-guanajuato" type="button" role="switch" aria-checked="false" class="toggle-track" data-checked="false">
+                    <span class="toggle-thumb"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. RESULTADO PRINCIPAL Y DESGLOSE -->
+        <div class="card card-flush">
+          <div class="hero-section">
+            <div class="hero-top">
+              <span id="hero-kicker" class="section-kicker">Lo que te paga TikTok</span>
+              <span id="payout-percent-badge" class="pill-badge pill-success tabular-nums">51.8% del precio</span>
+            </div>
+
+            <div class="hero-amount-row">
+              <div id="hero-settlement" class="hero-amount tabular-nums">MX$98.43</div>
+              <div class="text-muted tabular-nums" style="font-size:12px;">
+                Descuentos: <strong id="hero-deductions" class="text-error">-MX$91.57</strong>
+              </div>
+            </div>
+
+            <!-- Ganancia real -->
+            <div id="profit-box" class="hidden profit-panel">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--muted);">Tu ganancia neta real</div>
+                <div id="profit-detail" class="text-muted tabular-nums" style="font-size:12px;">Liquidación − Costos</div>
+              </div>
+              <div>
+                <div id="hero-profit" class="profit-val text-success tabular-nums">MX$0.00</div>
+                <div id="hero-margin" class="text-muted tabular-nums" style="font-size:12px; font-weight:700; text-align:right;">Margen 0%</div>
+              </div>
+            </div>
+
+            <!-- Barra visual -->
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div class="stacked-bar">
+                <div id="bar-settlement" class="bar-seg" style="width:51.8%; background:var(--success);"></div>
+                <div id="bar-fees" class="bar-seg" style="width:17.2%; background:var(--warning);"></div>
+                <div id="bar-affiliate" class="bar-seg" style="width:0%; background:var(--primary);"></div>
+                <div id="bar-taxes" class="bar-seg" style="width:31%; background:var(--error);"></div>
+              </div>
+              <div class="legend-row tabular-nums">
+                <span class="legend-item"><span class="legend-dot" style="background:var(--success);"></span>Recibes <strong id="legend-settlement">51.8%</strong></span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--warning);"></span>TikTok <strong id="legend-fees">17.2%</strong></span>
+                <span id="legend-affiliate-wrap" class="legend-item hidden"><span class="legend-dot" style="background:var(--primary);"></span>Afiliado <strong id="legend-affiliate">0%</strong></span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--error);"></span>SAT <strong id="legend-taxes">31.0%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desglose estilo Seller Center -->
+          <div class="breakdown-section">
+            <div class="section-head">
+              <span class="section-kicker">Desglose de la liquidación</span>
+              <span id="tax-base-pill" class="text-muted tabular-nums" style="font-size:12px;">Base sin IVA: $163.79</span>
+            </div>
+
+            <div class="bd-row bd-band bd-band-muted">
+              <span>Ventas netas est.</span>
+              <span id="row-net-sales" class="tabular-nums">MX$190.00</span>
+            </div>
+
+            <div id="row-discount-wrap" class="hidden bd-row bd-sub text-muted">
+              <span>Subtotal (<span id="row-subtotal-val">MX$190.00</span> − descuento)</span>
+              <span id="row-discount-val" class="tabular-nums">-MX$0.00</span>
+            </div>
+
+            <div class="bd-row bd-band bd-band-error">
+              <span>Tarifas e impuestos est.</span>
+              <span id="row-total-fees" class="text-error tabular-nums">-MX$91.57</span>
+            </div>
+
+            <div class="bd-row bd-sub">
+              <span class="text-muted">Cargo por comisión de la plataforma (<span id="lbl-comm-rate">6%</span>)</span>
+              <strong id="row-commission" class="tabular-nums">-MX$11.40</strong>
+            </div>
+
+            <div class="bd-group">
+              <div class="bd-row bd-sub" style="font-weight:700;">
+                <span>Tarifas de servicio</span>
+                <span id="row-service-total" class="tabular-nums">-MX$21.20</span>
+              </div>
+              <div class="bd-row bd-sub-2">
+                <span>Tarifa de servicio del SFP (8%) <strong id="lbl-sfp-cap" class="hidden text-warning">· tope $40</strong></span>
+                <span id="row-sfp" class="tabular-nums">-MX$15.20</span>
+              </div>
+              <div class="bd-row bd-sub-2">
+                <span>Tarifa por artículo vendido (<span id="lbl-per-item-qty">$6 × 1</span>)</span>
+                <span id="row-per-item" class="tabular-nums">-MX$6.00</span>
+              </div>
+            </div>
+
+            <div id="row-affiliate-wrap" class="hidden bd-group">
+              <div class="bd-row bd-sub">
+                <span class="text-muted">Comisión de afiliado (<span id="lbl-aff-rate">0%</span>)</span>
+                <strong id="row-affiliate" class="tabular-nums">-MX$0.00</strong>
+              </div>
+            </div>
+
+            <div class="bd-group">
+              <div class="bd-row bd-sub" style="font-weight:700;">
+                <span>Impuestos retenidos (SAT)</span>
+                <span id="row-taxes-total" class="tabular-nums">-MX$58.97</span>
+              </div>
+              <div class="bd-row bd-sub-2">
+                <span>ISR (<span id="lbl-isr-rate">20%</span> sobre base sin IVA)</span>
+                <span id="row-isr" class="tabular-nums">-MX$32.76</span>
+              </div>
+              <div class="bd-row bd-sub-2">
+                <span>IVA (<span id="lbl-iva-rate">16%</span> sobre base sin IVA)</span>
+                <span id="row-iva" class="tabular-nums">-MX$26.21</span>
+              </div>
+              <div id="row-gto-wrap" class="hidden bd-row bd-sub-2">
+                <span>Impuesto Cedular Guanajuato (2.5%)</span>
+                <span id="row-gto" class="tabular-nums">-MX$0.00</span>
+              </div>
+            </div>
+
+            <div class="bd-row bd-band-success">
+              <strong style="font-size:13.5px;">Importe total de liquidación</strong>
+              <strong id="row-final-settlement" class="text-success tabular-nums" style="font-size:16px;">MX$98.43</strong>
+            </div>
+
+            <div class="action-grid">
+              <button id="btn-save" type="button" class="btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                <span>Guardar local</span>
+              </button>
+              <button id="btn-copy" type="button" class="btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: GUARDADOS ==================== -->
+      <section id="view-saved" class="hidden view-stack">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <strong style="font-size:15px;">Productos Guardados</strong>
+              <p class="section-desc">Guardados localmente en tu dispositivo</p>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-export-csv" type="button" class="hidden mini-btn">CSV</button>
+              <button id="btn-clear-all" type="button" class="hidden btn-danger-soft">Borrar todo</button>
+            </div>
+          </div>
+
+          <input id="saved-search" type="text" placeholder="Buscar por nombre del producto..." class="app-input" />
+
+          <div class="chip-row">
+            <button type="button" data-filter="all" class="chip filter-chip active">Todos</button>
+            <button type="button" data-filter="asalariados" class="chip filter-chip">Asalariados</button>
+            <button type="button" data-filter="plataformas" class="chip filter-chip">Plataformas</button>
+            <button type="button" data-filter="moral" class="chip filter-chip">P. Moral</button>
+            <button type="button" data-filter="custom" class="chip filter-chip">Manual</button>
+          </div>
+        </div>
+
+        <div id="saved-list" class="view-stack"></div>
+
+        <div id="saved-empty" class="card empty-state">
+          <div class="empty-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <strong style="display:block; font-size:14px;">Sin productos guardados</strong>
+            <p class="section-desc" style="margin-top:4px;">Calcula tu liquidación o precio sugerido y toca <strong>Guardar local</strong> para revisarlo después.</p>
+          </div>
+          <button id="btn-go-calc" type="button" class="btn-primary" style="padding:10px 18px; font-size:13px;">Ir a la calculadora</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: TARIFAS 2026 ==================== -->
+      <section id="view-rates" class="hidden view-stack">
+        <div class="card">
+          <div>
+            <strong style="font-size:15px;">Comisiones TikTok Shop México (2026)</strong>
+            <p class="section-desc">Basado en políticas vigentes de TikTok Shop Seller Center MX</p>
+          </div>
+
+          <div class="rate-item">
+            <div>
+              <strong>Comisión de la plataforma</strong>
+              <div class="text-muted" style="margin-top:2px;">Sobre precio tras descuentos del vendedor + envío pagado por cliente. IVA incluido.</div>
+            </div>
+            <div class="rate-val tabular-nums">6%</div>
+          </div>
+
+          <div class="rate-item">
+            <div>
+              <strong>Tarifa por artículo vendido</strong>
+              <div class="text-muted" style="margin-top:2px;">Cargo fijo por pieza vendida (vigente desde el 6 de julio de 2026). IVA incluido.</div>
+            </div>
+            <div class="rate-val tabular-nums">$6 MXN</div>
+          </div>
+
+          <div class="rate-item">
+            <div>
+              <strong>Programa de Tarifa de Envío (SFP)</strong>
+              <div class="text-muted" style="margin-top:2px;">Subsidia cupones de envío gratis al comprador. Tope de $40/artículo desde el 22 de junio de 2026.</div>
+            </div>
+            <div class="rate-val tabular-nums">8%<div class="text-muted" style="font-size:11px; font-weight:600;">máx $40</div></div>
+          </div>
+
+          <div class="rate-item">
+            <div>
+              <strong>Incentivo nuevos vendedores</strong>
+              <div class="text-muted" style="margin-top:2px;">0% comisión los primeros 60 días (tope $57,000 MXN) al completar misiones. La tarifa fija de $6 sí aplica.</div>
+            </div>
+            <div class="rate-val text-success tabular-nums">0%</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <strong style="font-size:15px;">Retenciones SAT 2026 (ISR e IVA)</strong>
+            <p class="section-desc">Calculadas sobre el precio sin IVA: <code>Precio ÷ 1.16</code></p>
+          </div>
+
+          <table class="rates-table">
+            <thead>
+              <tr>
+                <th>Situación fiscal</th>
+                <th class="num">ISR</th>
+                <th class="num">IVA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Asalariados / Sin RFC validado</strong>
+                  <div class="text-muted">RFC no validado o sin régimen de Plataformas</div>
+                </td>
+                <td class="num text-error tabular-nums"><strong>20%</strong></td>
+                <td class="num text-error tabular-nums"><strong>16%</strong></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Plataformas Digitales (PF)</strong>
+                  <div class="text-muted">RFC válido (LIF 2026 Art. 25 fr. VI)</div>
+                </td>
+                <td class="num text-success tabular-nums"><strong>2.5%</strong></td>
+                <td class="num text-success tabular-nums"><strong>8%</strong></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Persona Moral (Empresa)</strong>
+                  <div class="text-muted">RFC válido (acreditable en 2026)</div>
+                </td>
+                <td class="num text-success tabular-nums"><strong>2.5%</strong></td>
+                <td class="num text-success tabular-nums"><strong>8%</strong></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Guanajuato (PF)</strong>
+                  <div class="text-muted">Impuesto Cedular estatal (desde abr 2026)</div>
+                </td>
+                <td class="num text-warning tabular-nums"><strong>+2.5%</strong></td>
+                <td class="num text-muted">—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="tip-banner tip-primary" style="display:block;">
+            <strong>100% Privada, Offline y Código Abierto:</strong> Esta herramienta no envía datos a ningún servidor ni solicita permisos de internet en Android. Todos tus cálculos se guardan exclusivamente en tu dispositivo.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" data-tab="calculator" class="nav-btn active">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="8" y1="12" x2="10" y2="12"></line>
+          <line x1="14" y1="12" x2="16" y2="12"></line>
+          <line x1="8" y1="17" x2="16" y2="17"></line>
+        </svg>
+        <span>Calcular</span>
+      </button>
+
+      <button type="button" data-tab="saved" class="nav-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span id="nav-saved-dot" class="nav-dot hidden tabular-nums">0</span>
+        <span>Guardados</span>
+      </button>
+
+      <button type="button" data-tab="rates" class="nav-btn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>Tarifas 2026</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Guardado localmente</div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
